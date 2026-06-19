@@ -550,13 +550,13 @@ def build_embeds_panel(lang, user_id):
 def build_main_panel(lang="en"):
     labels = {
         "en": {"title": "## CELESTIALS DRAGONS  ╱  STAFF PANEL", "sub": "-# ╰─ Type a keyword in the modal to navigate.",
-               "body": "```\ncreate_embed  ─  Custom embed / container creator\n```\n-# ╰─ Other sections coming soon.",
+               "body": "```\ncreate_embed       ─  Custom embed / container creator\nguia_create_embed  ─  Full guide & examples for create_embed\n```\n-# ╰─ Other sections coming soon.",
                "ft": "-# ╰─ Awaken Reborns  ·  Friity Staff", "lang": "-# ╰─ Language:"},
         "es": {"title": "## CELESTIALS DRAGONS  ╱  PANEL DE STAFF", "sub": "-# ╰─ Escribí una palabra clave en el modal para navegar.",
-               "body": "```\ncreate_embed  ─  Creador de embed / container custom\n```\n-# ╰─ Otras secciones próximamente.",
+               "body": "```\ncreate_embed       ─  Creador de embed / container custom\nguia_create_embed  ─  Guía completa y ejemplos de create_embed\n```\n-# ╰─ Otras secciones próximamente.",
                "ft": "-# ╰─ Awaken Reborns  ·  Friity Staff", "lang": "-# ╰─ Idioma:"},
         "pt": {"title": "## CELESTIALS DRAGONS  ╱  PAINEL DE STAFF", "sub": "-# ╰─ Digite uma palavra-chave no modal para navegar.",
-               "body": "```\ncreate_embed  ─  Criador de embed / container custom\n```\n-# ╰─ Outras seções em breve.",
+               "body": "```\ncreate_embed       ─  Criador de embed / container custom\nguia_create_embed  ─  Guia completo e exemplos do create_embed\n```\n-# ╰─ Outras seções em breve.",
                "ft": "-# ╰─ Awaken Reborns  ·  Friity Staff", "lang": "-# ╰─ Idioma:"},
     }
     L = labels[lang]
@@ -590,6 +590,9 @@ SECTION_MAP = {
     "tier": "placeholder", "mods": "placeholder", "poll": "placeholder", "activity": "placeholder",
     "embeds": "placeholder", "containers": "placeholder",
     "create_embed": "create_embed", "create": "create_embed",
+    "guia_create_embed": "guide_create_embed", "guia": "guide_create_embed",
+    "guide": "guide_create_embed", "guide_create_embed": "guide_create_embed",
+    "create_embed_guide": "guide_create_embed", "docs_embed": "guide_create_embed",
     "rules": "placeholder", "reglas": "placeholder",
     "punishments": "placeholder", "sanciones": "placeholder", "pun": "placeholder",
     "overview": "placeholder",
@@ -646,7 +649,9 @@ _EB_LABELS = {
            "btn_fields": "Fields", "btn_json": "Paste JSON", "btn_container": "Container",
            "btn_profile": "Profile", "btn_timestamp": "Timestamp", "btn_preview": "Preview",
            "btn_send": "Send", "btn_back": "Back", "btn_msg": "Msg Content",
-           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed",
+           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed", "btn_guide": "📘 Guide",
+           "cap_appearance": "🎨  APPEARANCE", "cap_content": "✏️  CONTENT",
+           "cap_advanced": "🧩  ADVANCED", "cap_finish": "🚀  FINISH",
            "yes": "Yes", "no": "No", "footer_tag": "Embed Builder"},
     "es": {"title": "Crear Embed Personalizado", "sub": "Armá tu embed paso a paso.",
            "lbl_title": "Título", "lbl_desc": "Descripción", "lbl_author": "Autor",
@@ -660,7 +665,9 @@ _EB_LABELS = {
            "btn_fields": "Fields", "btn_json": "Pegar JSON", "btn_container": "Container",
            "btn_profile": "Perfil", "btn_timestamp": "Timestamp", "btn_preview": "Vista Previa",
            "btn_send": "Enviar", "btn_back": "Volver", "btn_msg": "Contenido Msg",
-           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed",
+           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed", "btn_guide": "📘 Guía",
+           "cap_appearance": "🎨  APARIENCIA", "cap_content": "✏️  CONTENIDO",
+           "cap_advanced": "🧩  AVANZADO", "cap_finish": "🚀  FINALIZAR",
            "yes": "Sí", "no": "No", "footer_tag": "Embed Builder"},
     "pt": {"title": "Criar Embed Personalizado", "sub": "Monte seu embed passo a passo.",
            "lbl_title": "Título", "lbl_desc": "Descrição", "lbl_author": "Autor",
@@ -674,7 +681,9 @@ _EB_LABELS = {
            "btn_fields": "Fields", "btn_json": "Colar JSON", "btn_container": "Container",
            "btn_profile": "Perfil", "btn_timestamp": "Timestamp", "btn_preview": "Pré-visualizar",
            "btn_send": "Enviar", "btn_back": "Voltar", "btn_msg": "Conteúdo Msg",
-           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed",
+           "btn_add_embed": "+ Embed", "btn_del_embed": "- Embed", "btn_guide": "📘 Guia",
+           "cap_appearance": "🎨  APARÊNCIA", "cap_content": "✏️  CONTEÚDO",
+           "cap_advanced": "🧩  AVANÇADO", "cap_finish": "🚀  FINALIZAR",
            "yes": "Sim", "no": "Não", "footer_tag": "Embed Builder"},
 }
 
@@ -705,7 +714,7 @@ def build_embed_builder(state):
     cur = state.get("current_embed", 0) + 1
 
     status = (
-        f"## {L['title']}\n"
+        f"## 🪄 {L['title']}\n"
         f"-# ╰─ {L['sub']}\n\n"
         "```\n"
         f"{L['lbl_title']:12s} {t}\n"
@@ -731,33 +740,55 @@ def build_embed_builder(state):
 
     return {"flags": COMPONENTS_V2_FLAG | 64, "components": [
         {"type": 17, "accent_color": state["color"], "components": [
+            # ── Header / live status ──
             {"type": 10, "content": status},
+            {"type": 14, "divider": True, "spacing": 2},
+
+            # ── Section: Appearance ──
+            {"type": 10, "content": f"-# {L['cap_appearance']}"},
+            {"type": 1, "components": [{"type": 3, "custom_id": "ce:color", "placeholder": "🎨 Select Color", "options": COLOR_PRESETS}]},
+            {"type": 1, "components": [{"type": 8, "custom_id": "ce:channel", "placeholder": "📨 Select Channel", "channel_types": [0]}]},
+            {"type": 14, "divider": True, "spacing": 1},
+
+            # ── Section: Content ──
+            {"type": 10, "content": f"-# {L['cap_content']}"},
+            {"type": 1, "components": [
+                {"type": 2, "style": 1, "label": L["btn_text"], "custom_id": "ce:text", "emoji": {"name": "✏️"}},
+                {"type": 2, "style": 1, "label": L["btn_images"], "custom_id": "ce:image", "emoji": {"name": "🖼️"}},
+                {"type": 2, "style": 1, "label": L["btn_author"], "custom_id": "ce:author", "emoji": {"name": "👤"}},
+                {"type": 2, "style": 1, "label": L["btn_fields"], "custom_id": "ce:field", "emoji": {"name": "🗂️"}},
+            ]},
+            {"type": 14, "divider": True, "spacing": 1},
+
+            # ── Section: Advanced ──
+            {"type": 10, "content": f"-# {L['cap_advanced']}"},
+            {"type": 1, "components": [
+                {"type": 2, "style": 2, "label": L["btn_container"], "custom_id": "ce:container", "emoji": {"name": "🧱"}},
+                {"type": 2, "style": 2, "label": L["btn_json"], "custom_id": "ce:json", "emoji": {"name": "📋"}},
+                {"type": 2, "style": 2, "label": L["btn_profile"], "custom_id": "ce:profile", "emoji": {"name": "🪪"}},
+                {"type": 2, "style": 2, "label": L["btn_msg"], "custom_id": "ce:msgcontent", "emoji": {"name": "💬"}},
+                {"type": 2, "style": 2, "label": L["btn_timestamp"], "custom_id": "ce:timestamp", "emoji": {"name": "🕒"}},
+            ]},
+            {"type": 14, "divider": True, "spacing": 1},
+
+            # ── Section: Finish ──
+            {"type": 10, "content": f"-# {L['cap_finish']}"},
+            {"type": 1, "components": [
+                {"type": 2, "style": 2, "label": L["btn_preview"], "custom_id": "ce:preview", "emoji": {"name": "👁️"}},
+                {"type": 2, "style": 3, "label": L["btn_send"], "custom_id": "ce:send", "emoji": {"name": "🚀"}},
+                {"type": 2, "style": 2, "label": L["btn_add_embed"], "custom_id": "ce:add_embed"},
+                {"type": 2, "style": 4, "label": L["btn_del_embed"], "custom_id": "ce:del_embed", "disabled": n_embeds <= 1},
+            ]},
+            {"type": 14, "divider": True, "spacing": 1},
+
+            {"type": 1, "components": [
+                {"type": 2, "style": 4, "label": L["btn_back"], "custom_id": "ce:back", "emoji": {"name": "↩️"}},
+                {"type": 2, "style": 1, "label": L["btn_guide"], "custom_id": "ce:guide"},
+            ]},
+            {"type": 1, "components": [{"type": 3, "custom_id": "ce:lang", "placeholder": "🌐 Language / Idioma", "options": lang_opts}]},
             {"type": 14, "divider": True, "spacing": 1},
             {"type": 10, "content": f"-# ╰─ Awaken Reborns  ·  {L['footer_tag']}"},
         ]},
-        {"type": 1, "components": [{"type": 3, "custom_id": "ce:color", "placeholder": "Select Color", "options": COLOR_PRESETS}]},
-        {"type": 1, "components": [{"type": 8, "custom_id": "ce:channel", "placeholder": "Select Channel", "channel_types": [0]}]},
-        {"type": 1, "components": [
-            {"type": 2, "style": 1, "label": L["btn_text"], "custom_id": "ce:text"},
-            {"type": 2, "style": 1, "label": L["btn_images"], "custom_id": "ce:image"},
-            {"type": 2, "style": 1, "label": L["btn_author"], "custom_id": "ce:author"},
-            {"type": 2, "style": 1, "label": L["btn_fields"], "custom_id": "ce:field"},
-            {"type": 2, "style": 2, "label": L["btn_json"], "custom_id": "ce:json"},
-        ]},
-        {"type": 1, "components": [
-            {"type": 2, "style": 1, "label": L["btn_container"], "custom_id": "ce:container"},
-            {"type": 2, "style": 2, "label": L["btn_profile"], "custom_id": "ce:profile"},
-            {"type": 2, "style": 2, "label": L["btn_msg"], "custom_id": "ce:msgcontent"},
-            {"type": 2, "style": 2, "label": L["btn_timestamp"], "custom_id": "ce:timestamp"},
-            {"type": 2, "style": 3, "label": L["btn_preview"], "custom_id": "ce:preview"},
-        ]},
-        {"type": 1, "components": [
-            {"type": 2, "style": 3, "label": L["btn_send"], "custom_id": "ce:send"},
-            {"type": 2, "style": 2, "label": L["btn_add_embed"], "custom_id": "ce:add_embed"},
-            {"type": 2, "style": 2, "label": L["btn_del_embed"], "custom_id": "ce:del_embed", "disabled": n_embeds <= 1},
-            {"type": 2, "style": 4, "label": L["btn_back"], "custom_id": "ce:back"},
-        ]},
-        {"type": 1, "components": [{"type": 3, "custom_id": "ce:lang", "placeholder": "Language / Idioma", "options": lang_opts}]},
     ]}
 
 def build_container_panel(state):
@@ -1060,6 +1091,328 @@ async def _ce_ct_btn_submit(interaction):
     state.setdefault("container_parts", []).append(btn)
     await ia_update(interaction, build_container_panel(state))
 
+# ─────────────────────────────────────────────
+#  C R E A T E _ E M B E D   ─   G U Í A
+# ─────────────────────────────────────────────
+
+GUIDE_PAGES = [
+    {
+        "id": "intro", "emoji": "📖", "label": "Introducción", "color": 0x5865F2,
+        "title": "📖 Guía de create_embed", "tag": "Cómo funciona este sistema",
+        "body": (
+            "Este creador usa el sistema **Components V2** de Discord: en vez de un embed "
+            "clásico armás un **Container** (`type: 17`) que agrupa bloques de texto, "
+            "imágenes, separadores y botones.\n"
+            "```\n"
+            "Tipos de componente más usados\n"
+            "──────────────────────────────\n"
+            "1   Action Row     fila que agrupa botones/selects\n"
+            "2   Button         botón\n"
+            "3   String Select  menú desplegable\n"
+            "9   Section        texto + accesorio lateral\n"
+            "10  Text Display   bloque de texto/markdown\n"
+            "11  Thumbnail      miniatura de un Section\n"
+            "12  Media Gallery  galería de imágenes\n"
+            "14  Separator      línea divisoria\n"
+            "17  Container      caja que agrupa todo (accent_color)\n"
+            "```\n"
+            "Navegá esta guía con el **menú desplegable** de abajo o los botones ◀ ▶. "
+            "Cada página trae ejemplos copiables en bloques de código.\n\n"
+            "-# ╰─ Tip: usá \"Paste JSON\" en el builder para componentes avanzados "
+            "(selects, filas de botones) que la interfaz manual todavía no soporta."
+        ),
+    },
+    {
+        "id": "buttons", "emoji": "🔘", "label": "Botones", "color": 0x57F287,
+        "title": "🔘 Botones (Buttons)", "tag": "type: 2 · dentro de una Action Row",
+        "body": (
+            "Cada botón vive dentro de una **Action Row** (`type: 1`). Máximo **5 botones "
+            "por fila** y **5 filas** de componentes por mensaje.\n\n"
+            "**Estilos disponibles (`style`):**\n"
+            "```\n"
+            "1 = Primary    azul / blurple\n"
+            "2 = Secondary  gris\n"
+            "3 = Success    verde\n"
+            "4 = Danger     rojo\n"
+            "5 = Link       gris, requiere \"url\", SIN custom_id\n"
+            "```\n"
+            "**Fila con 3 estilos distintos:**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 1,\n"
+            "  \"components\": [\n"
+            "    { \"type\": 2, \"style\": 1, \"label\": \"Aceptar\",  \"custom_id\": \"btn_ok\" },\n"
+            "    { \"type\": 2, \"style\": 4, \"label\": \"Rechazar\", \"custom_id\": \"btn_no\" },\n"
+            "    { \"type\": 2, \"style\": 5, \"label\": \"Más info\", \"url\": \"https://discord.com\" }\n"
+            "  ]\n"
+            "}\n"
+            "```\n"
+            "**Botón con emoji + deshabilitado:**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 2, \"style\": 3, \"label\": \"Completado\",\n"
+            "  \"emoji\": { \"id\": \"1234567890\", \"name\": \"check\" },\n"
+            "  \"custom_id\": \"btn_done\", \"disabled\": true\n"
+            "}\n"
+            "```\n"
+            "-# ╰─ \"Add Button\" del Container crea botones simples (label + url/emoji). "
+            "Para custom_id con lógica propia, usá Paste JSON."
+        ),
+    },
+    {
+        "id": "selects", "emoji": "📋", "label": "Select Menus", "color": 0x9B59B6,
+        "title": "📋 Select Menus", "tag": "type: 3 / 5 / 6 / 7 / 8",
+        "body": (
+            "Discord tiene **5 tipos** de menú desplegable, todos van dentro de una Action Row:\n"
+            "```\n"
+            "3 = String Select       opciones que vos definís\n"
+            "5 = User Select         elegir miembros del server\n"
+            "6 = Role Select         elegir roles\n"
+            "7 = Mentionable Select  usuarios + roles\n"
+            "8 = Channel Select      elegir canales\n"
+            "```\n"
+            "**String Select con descripciones y emoji:**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 1,\n"
+            "  \"components\": [{\n"
+            "    \"type\": 3, \"custom_id\": \"select_region\",\n"
+            "    \"placeholder\": \"Elegí tu región...\",\n"
+            "    \"min_values\": 1, \"max_values\": 1,\n"
+            "    \"options\": [\n"
+            "      { \"label\": \"SAE\", \"value\": \"sae\", \"description\": \"South America East\" },\n"
+            "      { \"label\": \"SAW\", \"value\": \"saw\", \"description\": \"South America West\", \"default\": true }\n"
+            "    ]\n"
+            "  }]\n"
+            "}\n"
+            "```\n"
+            "**Channel Select (igual al \"Select Channel\" del builder):**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 1,\n"
+            "  \"components\": [{\n"
+            "    \"type\": 8, \"custom_id\": \"select_canal\",\n"
+            "    \"placeholder\": \"Elegí un canal\", \"channel_types\": [0]\n"
+            "  }]\n"
+            "}\n"
+            "```\n"
+            "-# ╰─ Un select NUNCA puede compartir fila con otro componente: ocupa la Action "
+            "Row entera."
+        ),
+    },
+    {
+        "id": "sliders", "emoji": "🎚️", "label": "Sliders", "color": 0x1ABC9C,
+        "title": "🎚️ Sliders / Escalas", "tag": "Discord no tiene un componente slider nativo",
+        "body": (
+            "No existe un `type` de slider real en la API de Discord. Para simular una escala "
+            "se usan dos trucos:\n\n"
+            "**1) Select Menu numérico (escala 1-10):**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 3, \"custom_id\": \"slider_rating\",\n"
+            "  \"placeholder\": \"Calificá del 1 al 10\",\n"
+            "  \"options\": [\n"
+            "    { \"label\": \"1  ▱▱▱▱▱▱▱▱▱▱\", \"value\": \"1\" },\n"
+            "    { \"label\": \"5  ▰▰▰▰▰▱▱▱▱▱\", \"value\": \"5\" },\n"
+            "    { \"label\": \"10 ▰▰▰▰▰▰▰▰▰▰\", \"value\": \"10\" }\n"
+            "  ]\n"
+            "}\n"
+            "```\n"
+            "**2) Barra de progreso por texto, generada en Python:**\n"
+            "```python\n"
+            "def make_bar(value, max_value, length=10):\n"
+            "    filled = round((value / max_value) * length)\n"
+            "    return \"▰\" * filled + \"▱\" * (length - filled)\n"
+            "\n"
+            "# make_bar(7, 10) -> \"▰▰▰▰▰▰▰▱▱▱\"\n"
+            "```\n"
+            "```json\n"
+            "{ \"type\": 10, \"content\": \"**Progreso:** ▰▰▰▰▰▰▰▱▱▱ 70%\" }\n"
+            "```\n"
+            "-# ╰─ Tip: combiná la barra con botones \"+\" / \"−\" (custom_id) que reconstruyan "
+            "el texto y hagan un update, para simular un slider interactivo de verdad."
+        ),
+    },
+    {
+        "id": "fields", "emoji": "🗂️", "label": "Campos (Fields)", "color": 0xE67E22,
+        "title": "🗂️ Campos personalizados (Fields)", "tag": "Botón \"Fields\" del builder",
+        "body": (
+            "Un field tiene 3 propiedades: `name`, `value` e `inline`. Máximo **25 fields** "
+            "por embed.\n"
+            "```\n"
+            "name   hasta 256 caracteres   (obligatorio)\n"
+            "value  hasta 1024 caracteres  (admite markdown)\n"
+            "inline true/false  ─ los inline se agrupan de a 3 por fila\n"
+            "```\n"
+            "**Mezcla de inline y bloque completo:**\n"
+            "```json\n"
+            "[\n"
+            "  { \"name\": \"Rango\",  \"value\": \"Diamante\",   \"inline\": true },\n"
+            "  { \"name\": \"Región\", \"value\": \"SAE\",        \"inline\": true },\n"
+            "  { \"name\": \"Streak\", \"value\": \"12 días 🔥\", \"inline\": true },\n"
+            "  { \"name\": \"Notas\",  \"value\": \"Activo en eventos de la semana.\", \"inline\": false }\n"
+            "]\n"
+            "```\n"
+            "Resultado: los 3 primeros aparecen **en una sola fila** (Rango · Región · "
+            "Streak), y \"Notas\" ocupa su propia línea completa.\n\n"
+            "-# ╰─ En el builder, los fields inline consecutivos se renderizan automáticamente "
+            "en columnas."
+        ),
+    },
+    {
+        "id": "media", "emoji": "🖼️", "label": "Imágenes y colores", "color": 0xEB459E,
+        "title": "🖼️ Imágenes, miniaturas y colores", "tag": "Botones \"Images\" y \"Select Color\"",
+        "body": (
+            "```\n"
+            "image       imagen grande, debajo de la descripción\n"
+            "thumbnail   miniatura chica, arriba a la derecha\n"
+            "author_icon ícono redondo junto al nombre de autor\n"
+            "footer_icon ícono chico junto al texto del footer\n"
+            "color       barra vertical (accent_color), hex 0xRRGGBB\n"
+            "spoiler     difumina la imagen hasta que la tocan\n"
+            "```\n"
+            "**Ejemplo completo (formato JSON / discohook):**\n"
+            "```json\n"
+            "{\n"
+            "  \"title\": \"Evento de Temporada\",\n"
+            "  \"description\": \"Subí de rango antes del **30/06**.\",\n"
+            "  \"color\": 15844367,\n"
+            "  \"image\": { \"url\": \"https://example.com/banner.png\" },\n"
+            "  \"thumbnail\": { \"url\": \"https://example.com/icon.png\" },\n"
+            "  \"footer\": { \"text\": \"Awaken Reborns\", \"icon_url\": \"https://example.com/footer.png\" },\n"
+            "  \"timestamp\": \"2026-06-19T00:00:00.000Z\"\n"
+            "}\n"
+            "```\n"
+            "`15844367` en hex es `#F1C40F` (amarillo dorado) — el builder lo arma solo con "
+            "el selector de color.\n\n"
+            "-# ╰─ Si activás \"Spoiler\" en una imagen, los usuarios deben tocarla para verla."
+        ),
+    },
+    {
+        "id": "layouts", "emoji": "🎨", "label": "Diseños y formatos", "color": 0xFEE75C,
+        "title": "🎨 Diseños y formatos", "tag": "Combinando componentes para distintos estilos",
+        "body": (
+            "**Estilo \"Card\" (texto + miniatura al costado, Section type 9):**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 9,\n"
+            "  \"components\": [{ \"type\": 10, \"content\": \"### Perfil de Jugador\\nRango: Diamante\" }],\n"
+            "  \"accessory\": { \"type\": 11, \"media\": { \"url\": \"https://example.com/avatar.png\" } }\n"
+            "}\n"
+            "```\n"
+            "**Estilo \"Banner\" (galería de imágenes, type 12):**\n"
+            "```json\n"
+            "{\n"
+            "  \"type\": 12,\n"
+            "  \"items\": [\n"
+            "    { \"media\": { \"url\": \"https://example.com/1.png\" } },\n"
+            "    { \"media\": { \"url\": \"https://example.com/2.png\" } }\n"
+            "  ]\n"
+            "}\n"
+            "```\n"
+            "**Estilo \"Lista\" (separador entre secciones, type 14):**\n"
+            "```json\n"
+            "{ \"type\": 14, \"divider\": true, \"spacing\": 2 }\n"
+            "```\n"
+            "`spacing: 1` = chico · `spacing: 2` = grande.\n\n"
+            "**Varios embeds en un solo mensaje:** apilá varios Container (`type: 17`) "
+            "seguidos en el array `components`, cada uno con su propio `accent_color`.\n\n"
+            "-# ╰─ El botón \"+ Embed\" del builder hace justo esto: agrega otro Container "
+            "al mismo mensaje."
+        ),
+    },
+    {
+        "id": "text", "emoji": "✍️", "label": "Funciones de texto", "color": 0xED4245,
+        "title": "✍️ Funciones de texto y parámetros", "tag": "Markdown válido en un Text Display",
+        "body": (
+            "```\n"
+            "# Título      encabezado grande\n"
+            "## Subtítulo  encabezado mediano\n"
+            "### Mini      encabezado chico\n"
+            "-# texto      subtexto gris pequeño\n"
+            "**negrita** · *cursiva* · __subrayado__ · ~~tachado~~\n"
+            "> cita        bloque de cita\n"
+            "`código`      código en línea\n"
+            "[texto](url)  link enmascarado (oculta la URL real)\n"
+            "```\n"
+            "**Menciones y timestamps dinámicos:**\n"
+            "```\n"
+            "<@123456789>      menciona a un usuario\n"
+            "<#123456789>      menciona un canal\n"
+            "<@&123456789>     menciona un rol\n"
+            "<t:1750000000:R>  \"hace 3 horas\" (se actualiza solo)\n"
+            "<t:1750000000:F>  fecha y hora completa, en el huso del lector\n"
+            "```\n"
+            "**Formatos de timestamp (`<t:UNIX:FORMATO>`):**\n"
+            "```\n"
+            "t = hora corta    T = hora larga\n"
+            "d = fecha corta    D = fecha larga\n"
+            "f = fecha+hora    F = fecha+hora completa\n"
+            "R = relativo (\"hace 2 días\")\n"
+            "```\n"
+            "-# ╰─ Todo esto funciona en la Description del embed y en cualquier \"Add Text\" "
+            "del Container."
+        ),
+    },
+    {
+        "id": "workflow", "emoji": "🛠️", "label": "Flujo de trabajo", "color": 0xFFFFFF,
+        "title": "🛠️ Flujo de trabajo recomendado", "tag": "Cómo combinar todo en create_embed",
+        "body": (
+            "```\n"
+            "1. Elegí canal y color en los selects de \"Apariencia\".\n"
+            "2. Edit Text   → título, descripción, footer.\n"
+            "3. Images      → imagen / thumbnail / spoiler.\n"
+            "4. Author      → nombre + ícono + link del autor.\n"
+            "5. Fields      → hasta 25 campos (inline o no).\n"
+            "6. Container   → texto extra, imágenes sueltas, botones simples.\n"
+            "7. Paste JSON  → selects, filas de botones, layouts avanzados.\n"
+            "8. Preview     → revisá el resultado ANTES de enviarlo (solo lo ves vos).\n"
+            "9. Send        → se publica con el perfil elegido en \"Profile\" (webhook).\n"
+            "```\n"
+            "**Atajos útiles:**\n"
+            "```\n"
+            "+ Embed      agrega otro embed al mismo mensaje (carrusel).\n"
+            "- Embed      borra el embed actual.\n"
+            "Msg Content  texto fuera del embed (para @everyone, pings, contexto).\n"
+            "Timestamp    agrega la hora actual al footer automáticamente.\n"
+            "```\n"
+            "-# ╰─ Guía completa · volvé a la página 1 cuando quieras repasar algo."
+        ),
+    },
+]
+
+def build_guide_panel(page_idx=0):
+    total = len(GUIDE_PAGES)
+    page_idx = max(0, min(page_idx, total - 1))
+    page = GUIDE_PAGES[page_idx]
+
+    nav_options = [
+        {"label": f"{i+1}. {p['emoji']} {p['label']}", "value": str(i), "default": i == page_idx}
+        for i, p in enumerate(GUIDE_PAGES)
+    ]
+
+    header = (
+        f"## {page['title']}\n"
+        f"-# ╰─ {page['tag']} · Página {page_idx + 1}/{total}\n\n"
+        f"{page['body']}"
+    )
+
+    return {"flags": COMPONENTS_V2_FLAG | 64, "components": [
+        {"type": 17, "accent_color": page["color"], "components": [
+            {"type": 10, "content": header},
+            {"type": 14, "divider": True, "spacing": 1},
+            {"type": 10, "content": "-# ╰─ Awaken Reborns  ·  Guía de create_embed"},
+        ]},
+        {"type": 1, "components": [
+            {"type": 3, "custom_id": "guide:nav", "placeholder": "📑 Elegí un tema...", "options": nav_options}
+        ]},
+        {"type": 1, "components": [
+            {"type": 2, "style": 2, "label": "◀ Anterior", "custom_id": f"guide:prev:{page_idx}", "disabled": page_idx == 0},
+            {"type": 2, "style": 2, "label": "Siguiente ▶", "custom_id": f"guide:next:{page_idx}", "disabled": page_idx == total - 1},
+            {"type": 2, "style": 4, "label": "Volver", "custom_id": "guide:back"},
+        ]},
+    ]}
+
 class StaffPanelModal(discord.ui.Modal, title="Awaken Reborns  ╱  Staff Panel"):
     keyword = discord.ui.TextInput(
         label="Section",
@@ -1080,7 +1433,7 @@ class StaffPanelModal(discord.ui.Modal, title="Awaken Reborns  ╱  Staff Panel"
 
         if section is None:
             await interaction.response.send_message(
-                f"─ Unknown section `{key}`.\n\nAvailable:\n```\ncreate_embed\n```\n-# ╰─ Other sections coming soon.",
+                f"─ Unknown section `{key}`.\n\nAvailable:\n```\ncreate_embed\nguia_create_embed\n```\n-# ╰─ Other sections coming soon.",
                 ephemeral=True
             )
             return
@@ -1098,6 +1451,12 @@ class StaffPanelModal(discord.ui.Modal, title="Awaken Reborns  ╱  Staff Panel"
                 return
             embed_builders[interaction.user.id] = new_embed_state()
             await ia_respond(interaction, build_embed_builder(embed_builders[interaction.user.id]))
+            return
+        elif section == "guide_create_embed":
+            if interaction.user.id not in EMBED_ALLOWED:
+                await interaction.response.send_message("─ Solo Sid y Space pueden ver esta guía.", ephemeral=True)
+                return
+            await ia_respond(interaction, build_guide_panel(0))
             return
         else:
             payload = build_main_panel(lang)
@@ -1404,580 +1763,4 @@ class LinkView(discord.ui.View):
 
 # ─────────────────────────────────────────────
 #  S L A S H   C O M M A N D S
-# ─────────────────────────────────────────────
-
-@client.tree.command(name="staffpanel", description="[Beta] Open the Awaken Reborns staff control panel.")
-async def slash_staffpanel(interaction: discord.Interaction):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    await interaction.response.send_modal(StaffPanelModal())
-
-@client.tree.command(name="setuppunishments", description="[Beta] Send the punishments panel to its channel.")
-async def slash_setuppunishments(interaction: discord.Interaction):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    await interaction.response.defer(ephemeral=True)
-    await api_post(CHANNEL_PUNISHMENTS, build_pun_accept())
-    await interaction.followup.send("Punishments panel sent.", ephemeral=True)
-
-@client.tree.command(name="setuprules", description="[Beta] Send the rules panel to its channel.")
-async def slash_setuprules(interaction: discord.Interaction):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    await interaction.response.defer(ephemeral=True)
-    await webhook_send(CHANNEL_RULES, build_rules_intro("en"), username=RULES_WEBHOOK_NAME, avatar_url=RULES_WEBHOOK_AVATAR)
-    await webhook_send(CHANNEL_RULES, build_rules_payload("en"), username=RULES_WEBHOOK_NAME, avatar_url=RULES_WEBHOOK_AVATAR)
-    await interaction.followup.send("Rules panel sent (via Rules-Placeholder webhook).", ephemeral=True)
-
-@client.tree.command(name="setupoverview", description="[Beta] Send the overview panel to its channel.")
-async def slash_setupoverview(interaction: discord.Interaction):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    await interaction.response.defer(ephemeral=True)
-    await api_post(CHANNEL_OVERVIEW, build_overview_embed())
-    await interaction.followup.send("Overview panel sent.", ephemeral=True)
-
-# ─────────────────────────────────────────────
-#  M O D E R A T I O N   S L A S H   C O M M A N D S
-# ─────────────────────────────────────────────
-
-@client.tree.command(name="createrole", description="[Beta] Create a new role.")
-@app_commands.describe(name="Role name", color="Hex color (e.g. FF5733). Optional.")
-async def slash_createrole(interaction: discord.Interaction, name: str, color: str = None):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    c = discord.Color(int(color, 16)) if color else discord.Color.default()
-    try:
-        role = await interaction.guild.create_role(name=name, color=c, reason=f"Created by {interaction.user}")
-        await interaction.response.send_message(f"─ Role **{role.name}** created. {role.mention}", ephemeral=True)
-    except discord.Forbidden:
-        await interaction.response.send_message("─ Missing permissions to create roles.", ephemeral=True)
-    except Exception as e:
-        await interaction.response.send_message(f"─ Error: {e}", ephemeral=True)
-
-@client.tree.command(name="deleterole", description="[Beta] Delete a role by name.")
-@app_commands.describe(name="Role name to delete")
-async def slash_deleterole(interaction: discord.Interaction, name: str):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    role = discord.utils.get(interaction.guild.roles, name=name)
-    if not role:
-        await interaction.response.send_message(f"─ Role `{name}` not found.", ephemeral=True); return
-    try:
-        await role.delete(reason=f"Deleted by {interaction.user}")
-        await interaction.response.send_message(f"─ Role **{name}** deleted.", ephemeral=True)
-    except discord.Forbidden:
-        await interaction.response.send_message("─ Missing permissions to delete this role.", ephemeral=True)
-    except Exception as e:
-        await interaction.response.send_message(f"─ Error: {e}", ephemeral=True)
-
-@client.tree.command(name="createchannel", description="[Beta] Create a new text channel.")
-@app_commands.describe(name="Channel name", category="Category to put the channel in (optional)")
-async def slash_createchannel(interaction: discord.Interaction, name: str, category: discord.CategoryChannel = None):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    try:
-        ch = await interaction.guild.create_text_channel(name=name, category=category, reason=f"Created by {interaction.user}")
-        await interaction.response.send_message(f"─ Channel {ch.mention} created.", ephemeral=True)
-    except discord.Forbidden:
-        await interaction.response.send_message("─ Missing permissions to create channels.", ephemeral=True)
-    except Exception as e:
-        await interaction.response.send_message(f"─ Error: {e}", ephemeral=True)
-
-@client.tree.command(name="deletechannel", description="[Beta] Delete a text channel.")
-@app_commands.describe(channel="Channel to delete")
-async def slash_deletechannel(interaction: discord.Interaction, channel: discord.TextChannel):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    try:
-        name = channel.name
-        await channel.delete(reason=f"Deleted by {interaction.user}")
-        await interaction.response.send_message(f"─ Channel **{name}** deleted.", ephemeral=True)
-    except discord.Forbidden:
-        await interaction.response.send_message("─ Missing permissions to delete this channel.", ephemeral=True)
-    except Exception as e:
-        await interaction.response.send_message(f"─ Error: {e}", ephemeral=True)
-
-@client.tree.command(name="addword", description="[Beta] Add a word to the bad-word filter.")
-@app_commands.describe(word="Word to ban")
-async def slash_addword(interaction: discord.Interaction, word: str):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    w = word.strip().lower()
-    if w in BANNED_WORDS:
-        await interaction.response.send_message(f"─ `{w}` is already banned.", ephemeral=True); return
-    BANNED_WORDS.append(w)
-    global BANNED_PATTERN
-    BANNED_PATTERN = re.compile(r'\b(' + '|'.join(re.escape(x) for x in BANNED_WORDS) + r')\b', re.IGNORECASE)
-    await interaction.response.send_message(f"─ Added `{w}` to banned words.", ephemeral=True)
-
-@client.tree.command(name="removeword", description="[Beta] Remove a word from the bad-word filter.")
-@app_commands.describe(word="Word to unban")
-async def slash_removeword(interaction: discord.Interaction, word: str):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    w = word.strip().lower()
-    if w not in BANNED_WORDS:
-        await interaction.response.send_message(f"─ `{w}` is not in the list.", ephemeral=True); return
-    BANNED_WORDS.remove(w)
-    global BANNED_PATTERN
-    BANNED_PATTERN = re.compile(r'\b(' + '|'.join(re.escape(x) for x in BANNED_WORDS) + r')\b', re.IGNORECASE) if BANNED_WORDS else re.compile(r'(?!)')
-    await interaction.response.send_message(f"─ Removed `{w}` from banned words.", ephemeral=True)
-
-@client.tree.command(name="wordlist", description="[Beta] Show the current banned words list.")
-async def slash_wordlist(interaction: discord.Interaction):
-    if not is_bot_owner(interaction.user):
-        await interaction.response.send_message("─ Only Sid and Space can use this.", ephemeral=True); return
-    words = ', '.join(BANNED_WORDS) if BANNED_WORDS else 'None'
-    await interaction.response.send_message(f"**Banned words:** {words}", ephemeral=True)
-
-# ─────────────────────────────────────────────
-#  B O T   E V E N T S
-# ─────────────────────────────────────────────
-
-async def self_ping():
-    render_url = os.environ.get("RENDER_EXTERNAL_URL", "")
-    if not render_url:
-        print("[PING] No RENDER_EXTERNAL_URL found, skipping self-ping")
-        return
-    await asyncio.sleep(30)
-    while True:
-        try:
-            async with aiohttp.ClientSession() as s:
-                async with s.get(render_url) as r:
-                    print(f"[PING] {r.status}")
-        except Exception as e:
-            print(f"[PING] Error: {e}")
-        await asyncio.sleep(300)
-
-@client.event
-async def on_ready():
-    global BOT_OWNER_ID
-    app_info = await client.application_info()
-    BOT_OWNER_ID = app_info.owner.id
-    client.add_view(LinkView())
-    load_activity()
-    asyncio.create_task(self_ping())
-    await client.change_presence(activity=discord.Game(name="Beta · Awaken Reborns"), status=discord.Status.idle)
-    print(f"[ONLINE] {client.user} — Owner: {BOT_OWNER_ID}")
-
-@client.event
-async def on_message(message: discord.Message):
-    if message.author.bot: return
-
-    # ─── Bad word filter (applies to ALL users) ───
-    if message.guild and BANNED_PATTERN.search(message.content):
-        try:
-            await message.delete()
-        except discord.Forbidden:
-            pass
-        uid = message.author.id
-        word_strikes[uid] += 1
-        strikes = word_strikes[uid]
-        try:
-            await message.channel.send(
-                f"{message.author.mention} ─ Your message was removed for containing a prohibited word. ({strikes}/{STRIKE_LIMIT})",
-                delete_after=8
-            )
-        except:
-            pass
-        if strikes >= STRIKE_LIMIT:
-            word_strikes[uid] = 0
-            for owner_id in BOT_OWNERS:
-                try:
-                    owner = await client.fetch_user(owner_id)
-                    await owner.send(
-                        f"⚠ **[Auto-Mod]** {message.author} (`{uid}`) reached {STRIKE_LIMIT} bad-word strikes "
-                        f"in **{message.guild.name}** #{message.channel.name}. Consider issuing a warn."
-                    )
-                except:
-                    pass
-        return
-
-    c = message.content.strip()
-
-    # ─── Bot commands (restricted to BOT_OWNERS) ───
-    if c.startswith(">") or c.lower().startswith("?activity"):
-        if not is_bot_owner(message.author):
-            return
-
-    if c.startswith(">mods"):
-        q=c[len(">mods"):].strip()
-        if not q: await message.channel.send("Usage: `>mods <question>`"); return
-        await message.channel.send(get_mods_response(q)); return
-    if c.startswith(">help"): await handle_ask(message, prefix=">help"); return
-    if c.startswith(">tier"): await handle_tier(message); return
-    if c.startswith(">poll"): await handle_poll(message); return
-    if c.startswith(">info"):
-        uid=message.author.id
-        if uid not in roblox_links:
-            await message.channel.send(embed=discord.Embed(description="You don't have a Roblox account linked yet.",color=0xFFB6C1),view=LinkView()); return
-        rdata=await fetch_roblox(roblox_links[uid])
-        await message.channel.send(embed=build_profile(message.author,rdata,roblox_links[uid])); return
-    if c.lower().startswith("?activity"): await handle_activity(message); return
-
-@client.event
-async def on_interaction(interaction: discord.Interaction):
-    if interaction.type == discord.InteractionType.application_command: return
-
-    if interaction.type == discord.InteractionType.modal_submit:
-        cid = (interaction.data or {}).get("custom_id", "")
-        if cid == "ce_text_modal": await _ce_text_submit(interaction)
-        elif cid == "ce_image_modal": await _ce_image_submit(interaction)
-        elif cid == "ce_json_modal": await _ce_json_submit(interaction)
-        elif cid == "ce_profile_modal": await _ce_profile_submit(interaction)
-        elif cid == "ce_ct_text_modal": await _ce_ct_text_submit(interaction)
-        elif cid == "ce_ct_image_modal": await _ce_ct_image_submit(interaction)
-        elif cid == "ce_ct_btn_modal": await _ce_ct_btn_submit(interaction)
-        elif cid == "ce_author_modal": await _ce_author_submit(interaction)
-        elif cid == "ce_field_modal": await _ce_field_submit(interaction)
-        elif cid == "ce_msgcontent_modal": await _ce_msgcontent_submit(interaction)
-        return
-
-    if interaction.type != discord.InteractionType.component: return
-    cid = (interaction.data or {}).get("custom_id", "")
-
-    # Staff panel buttons
-    if cid.startswith("sp:"):
-        parts = cid.split(":"); action = parts[1] if len(parts)>1 else ""; lang = parts[2] if len(parts)>2 else "en"
-        if lang not in ("en","es","pt"): lang="en"
-        if action == "back": await ia_update(interaction, build_main_panel(lang)); return
-        if action == "lang":
-            new_lang=(interaction.data or {}).get("values",["en"])[0]
-            await ia_update(interaction, build_main_panel(new_lang)); return
-        if action in ("tier","mods","poll","activity"): await ia_update(interaction, build_cmd_detail(action,lang)); return
-        if action == "embeds": await ia_update(interaction, build_embeds_panel(lang,interaction.user.id)); return
-        if action == "launch_rules":
-            if interaction.user.id not in EMBED_ALLOWED: await ia_respond(interaction,{"content":"─ No permission.","flags":64}); return
-            await ia_defer(interaction)
-            await webhook_send(CHANNEL_RULES, build_rules_intro("en"), username=RULES_WEBHOOK_NAME, avatar_url=RULES_WEBHOOK_AVATAR)
-            await webhook_send(CHANNEL_RULES, build_rules_payload("en"), username=RULES_WEBHOOK_NAME, avatar_url=RULES_WEBHOOK_AVATAR)
-            await ia_followup(interaction,"Rules launched."); return
-        if action == "launch_pun":
-            if interaction.user.id not in EMBED_ALLOWED: await ia_respond(interaction,{"content":"─ No permission.","flags":64}); return
-            await ia_defer(interaction); await api_post(CHANNEL_PUNISHMENTS,build_pun_accept()); await ia_followup(interaction,"Punishments launched."); return
-        if action == "launch_ov":
-            if interaction.user.id not in EMBED_ALLOWED: await ia_respond(interaction,{"content":"─ No permission.","flags":64}); return
-            await ia_defer(interaction); await api_post(CHANNEL_OVERVIEW,build_overview_embed()); await ia_followup(interaction,"Overview launched."); return
-        return
-
-    # Embed builder
-    if cid.startswith("ce:"):
-        action = cid.split(":")[1] if len(cid.split(":")) > 1 else ""
-        uid = interaction.user.id
-        if uid not in EMBED_ALLOWED:
-            await ia_respond(interaction, {"content": "─ No permission.", "flags": 64}); return
-        state = embed_builders.get(uid)
-        if not state and action not in ("back",):
-            await ia_respond(interaction, {"content": "─ Session expired. Use `/staffpanel` then type `create_embed`.", "flags": 64}); return
-
-        if action == "color":
-            val = (interaction.data or {}).get("values", ["5865F2"])[0]
-            cmap = {p["value"]: p["label"] for p in COLOR_PRESETS}
-            state["color"] = int(val, 16); state["color_name"] = cmap.get(val, "Custom")
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "channel":
-            vals = (interaction.data or {}).get("values", [])
-            if vals: state["channel_id"] = int(vals[0])
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "lang":
-            vals = (interaction.data or {}).get("values", ["en"])
-            state["lang"] = vals[0] if vals else "en"
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "text":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_title", "label": "Title", "style": 1, "max_length": 256, "required": False, "value": state.get("title") or "", "placeholder": "Embed title"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_title_url", "label": "Title URL (clickable)", "style": 1, "max_length": 500, "required": False, "value": state.get("title_url") or "", "placeholder": "https://example.com"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_desc", "label": "Description", "style": 2, "max_length": 4000, "required": False, "value": state.get("description") or "", "placeholder": "Embed description (supports markdown)"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_footer", "label": "Footer Text", "style": 1, "max_length": 200, "required": False, "value": state.get("footer_text") or "", "placeholder": "Footer text"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_footer_icon", "label": "Footer Icon URL", "style": 1, "max_length": 500, "required": False, "value": state.get("footer_icon") or "", "placeholder": "https://example.com/icon.png"}]}]
-            await ia_modal(interaction, "ce_text_modal", "Edit Embed Text", comps); return
-
-        if action == "image":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_image", "label": "Image URL", "style": 1, "max_length": 500, "required": False, "value": state.get("image_url") or "", "placeholder": "https://example.com/image.png"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_thumb", "label": "Thumbnail URL", "style": 1, "max_length": 500, "required": False, "value": state.get("thumbnail_url") or "", "placeholder": "https://example.com/thumb.png"}]},
-                     {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_spoiler", "label": "Spoiler image? (yes/no)", "style": 1, "max_length": 3, "required": False, "value": "yes" if state.get("image_spoiler") else "no", "placeholder": "yes or no"}]}]
-            await ia_modal(interaction, "ce_image_modal", "Add Images", comps); return
-
-        if action == "author":
-            comps = [
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_author_name", "label": "Author Name", "style": 1, "max_length": 256, "required": False, "value": state.get("author_name") or "", "placeholder": "Author display name"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_author_icon", "label": "Author Icon URL", "style": 1, "max_length": 500, "required": False, "value": state.get("author_icon") or "", "placeholder": "https://example.com/icon.png"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_author_url", "label": "Author URL (clickable link)", "style": 1, "max_length": 500, "required": False, "value": state.get("author_url") or "", "placeholder": "https://example.com"}]},
-            ]
-            await ia_modal(interaction, "ce_author_modal", "Author Settings", comps); return
-
-        if action == "field":
-            comps = [
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_field_name", "label": "Field Name", "style": 1, "max_length": 256, "required": True, "placeholder": "Field title"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_field_value", "label": "Field Value", "style": 2, "max_length": 1024, "required": False, "placeholder": "Field content (supports markdown)"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_field_inline", "label": "Inline? (yes/no)", "style": 1, "max_length": 3, "required": False, "value": "no", "placeholder": "yes or no"}]},
-            ]
-            await ia_modal(interaction, "ce_field_modal", "Add Field", comps); return
-
-        if action == "json":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_json", "label": "Discohook JSON", "style": 2, "max_length": 4000, "required": True, "placeholder": "Paste your discohook.app JSON here..."}]}]
-            await ia_modal(interaction, "ce_json_modal", "Paste Discohook JSON", comps); return
-
-        if action == "timestamp":
-            state["timestamp"] = not state.get("timestamp", False)
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "msgcontent":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_msgcontent", "label": "Message Content (outside embed)", "style": 2, "max_length": 2000, "required": False, "value": state.get("message_content") or "", "placeholder": "Text before the embed (pings, context, etc.)"}]}]
-            await ia_modal(interaction, "ce_msgcontent_modal", "Message Content", comps); return
-
-        if action == "add_embed":
-            saved = {k: v for k, v in state.items() if k not in ("embeds", "current_embed", "channel_id", "webhook_name", "webhook_avatar", "lang", "message_content")}
-            state.setdefault("embeds", []).append(saved)
-            state["current_embed"] = len(state["embeds"])
-            for k in ("title", "title_url", "description", "image_url", "thumbnail_url", "image_spoiler", "footer_text", "footer_icon", "author_name", "author_icon", "author_url", "raw_json"):
-                state[k] = None
-            state["color"] = 0x5865F2; state["color_name"] = "Blurple"
-            state["json_mode"] = False; state["fields"] = []; state["container_parts"] = []; state["timestamp"] = False
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "del_embed":
-            embeds = state.get("embeds", [])
-            cur = state.get("current_embed", 0)
-            if cur < len(embeds):
-                embeds.pop(cur)
-            if embeds:
-                restore = embeds.pop(-1)
-                state["current_embed"] = len(embeds)
-                for k, v in restore.items():
-                    state[k] = v
-            else:
-                state["current_embed"] = 0
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        if action == "container":
-            await ia_update(interaction, build_container_panel(state)); return
-
-        if action == "profile":
-            comps = [
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_wh_name", "label": "Display Name", "style": 1, "max_length": 80, "required": False, "value": state.get("webhook_name") or "", "placeholder": "Custom name (empty = bot default)"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_wh_avatar", "label": "Avatar URL", "style": 1, "max_length": 500, "required": False, "value": state.get("webhook_avatar") or "", "placeholder": "https://example.com/avatar.png"}]},
-            ]
-            await ia_modal(interaction, "ce_profile_modal", "Profile Settings", comps); return
-
-        if action == "preview":
-            payload = build_final_embed(state)
-            if not payload:
-                await ia_respond(interaction, {"content": "─ Set at least a title/description, paste JSON, or add container parts.", "flags": 64}); return
-            preview = {**payload, "flags": payload.get("flags", 0) | 64}
-            await ia_respond(interaction, preview); return
-
-        if action == "send":
-            if not state.get("channel_id"):
-                await ia_respond(interaction, {"content": "─ Select a channel first.", "flags": 64}); return
-            payload = build_final_embed(state)
-            if not payload:
-                await ia_respond(interaction, {"content": "─ Add content first (title/description, JSON, or container parts).", "flags": 64}); return
-            await ia_defer(interaction)
-            wh_name = state.get("webhook_name")
-            wh_avatar = state.get("webhook_avatar")
-            if wh_name or wh_avatar:
-                result = await webhook_send(state["channel_id"], payload, username=wh_name, avatar_url=wh_avatar)
-            else:
-                result = await api_post(state["channel_id"], payload)
-            if result.get("id"):
-                ch = state["channel_id"]; embed_builders.pop(uid, None)
-                await ia_edit(interaction, {"flags": COMPONENTS_V2_FLAG | 64, "components": [{"type": 17, "components": [
-                    {"type": 10, "content": f"## Embed Sent\n-# ╰─ Sent to <#{ch}>  ·  Awaken Reborns"},
-                ]}]})
-            else:
-                await ia_followup(interaction, f"─ Failed. Check bot permissions.\n```{str(result)[:200]}```")
-            return
-
-        if action == "back":
-            embed_builders.pop(uid, None)
-            await ia_update(interaction, build_main_panel("en")); return
-
-        # Container sub-actions
-        if action == "ct_text":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_ct_text", "label": "Text Content", "style": 2, "max_length": 4000, "required": True, "placeholder": "Text content (supports markdown)"}]}]
-            await ia_modal(interaction, "ce_ct_text_modal", "Add Text Component", comps); return
-
-        if action == "ct_image":
-            comps = [{"type": 1, "components": [{"type": 4, "custom_id": "ce_f_ct_image", "label": "Image URL", "style": 1, "max_length": 500, "required": True, "placeholder": "https://example.com/image.png"}]}]
-            await ia_modal(interaction, "ce_ct_image_modal", "Add Image Component", comps); return
-
-        if action == "ct_sep":
-            state.setdefault("container_parts", []).append({"_type": "separator", "_preview": "───"})
-            await ia_update(interaction, build_container_panel(state)); return
-
-        if action == "ct_btn":
-            comps = [
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_ct_btn_label", "label": "Button Label", "style": 1, "max_length": 80, "required": True, "placeholder": "Click me!"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_ct_btn_url", "label": "Button URL (optional)", "style": 1, "max_length": 500, "required": False, "placeholder": "https://example.com"}]},
-                {"type": 1, "components": [{"type": 4, "custom_id": "ce_f_ct_btn_emoji", "label": "Custom Emoji ID (optional)", "style": 1, "max_length": 30, "required": False, "placeholder": "1234567890"}]},
-            ]
-            await ia_modal(interaction, "ce_ct_btn_modal", "Add Button Component", comps); return
-
-        if action == "ct_clear":
-            state["container_parts"] = []
-            await ia_update(interaction, build_container_panel(state)); return
-
-        if action == "ct_back":
-            await ia_update(interaction, build_embed_builder(state)); return
-
-        return
-
-    # Punishments
-    if cid == "accept_punishments":
-        url=f"{DISCORD_API_BASE}/interactions/{interaction.id}/{interaction.token}/callback"
-        async with aiohttp.ClientSession() as s: await s.post(url,json={"type":6},headers={"Content-Type":"application/json"})
-        await asyncio.sleep(1)
-        has_role=any(r.id==REQUIRED_ROLE_ID for r in interaction.user.roles)
-        url2=f"{DISCORD_API_BASE}/webhooks/{APPLICATION_ID}/{interaction.token}/messages/@original"
-        async with aiohttp.ClientSession() as s: await s.patch(url2,json=build_pun_lang() if has_role else build_pun_accept(),headers={"Content-Type":"application/json"})
-        url3=f"{DISCORD_API_BASE}/webhooks/{APPLICATION_ID}/{interaction.token}"
-        async with aiohttp.ClientSession() as s: await s.post(url3,json={"content":"Accepted" if has_role else "Rejected ─ No required role.","flags":64},headers={"Content-Type":"application/json"})
-        return
-    if cid == "punish_lang_select":
-        lang=(interaction.data or {}).get("values",["en"])[0]; await ia_update(interaction,build_pun_content(lang)); return
-    if cid == "back_to_langs": await ia_update(interaction,build_pun_lang()); return
-    if cid == "menu_canales":
-        vals=(interaction.data or {}).get("values") or []
-        if vals: await ia_respond(interaction,{"content":f"Go to: <#{vals[0]}>","flags":64}); return
-
-    # Rules V2 — Language button
-    if cid == "rules_open_lang":
-        rules_msg_id = str(interaction.message.id)
-        await ia_respond(interaction, build_rules_lang_prompt(rules_msg_id, current_lang="en")); return
-    if cid.startswith("rlang_") and not cid.startswith("rlang_noop"):
-        parts_l = cid.split(":")
-        lang = parts_l[0].replace("rlang_", "")
-        rules_msg_id = parts_l[1] if len(parts_l) > 1 else ""
-        await ia_update(interaction, build_rules_lang_prompt(rules_msg_id, current_lang=lang))
-        if rules_msg_id:
-            # Webhook messages must be edited via webhook endpoint, not bot endpoint
-            wh_id, wh_token = await get_or_create_webhook(CHANNEL_RULES)
-            if wh_id and wh_token:
-                edit_url = f"{DISCORD_API_BASE}/webhooks/{wh_id}/{wh_token}/messages/{rules_msg_id}"
-                async with aiohttp.ClientSession() as s:
-                    await s.patch(edit_url, json=build_rules_payload(lang), headers={"Content-Type": "application/json"})
-        return
-    if cid.startswith("rlang_noop"):
-        await ia_defer(interaction); return
-    # Rules V2 — Channel nav dropdown
-    if cid == "rules_channel_nav":
-        vals = (interaction.data or {}).get("values") or []
-        if vals:
-            await ia_respond(interaction, {"content": f"<#{vals[0]}>", "flags": 64})
-        else:
-            await ia_defer(interaction)
-        return
-
-    # Polls
-    parts=cid.split(":")
-    if parts[0]=="poll" and len(parts)>=3:
-        pid=parts[1]; act=parts[2]; state=active_polls.get(pid)
-        if not state or state.closed: await ia_respond(interaction,{"content":"Poll no longer active.","flags":64}); return
-        if act=="vote" and len(parts)>=4:
-            idx=int(parts[3]); uid=interaction.user.id; prev=state.user_vote.get(uid)
-            if prev==idx: state.votes[idx].discard(uid); del state.user_vote[uid]
-            else:
-                if prev is not None: state.votes[prev].discard(uid)
-                state.votes[idx].add(uid); state.user_vote[uid]=idx
-            total=sum(len(v) for v in state.votes.values())
-            if state.vote_goal and total>=state.vote_goal: await close_poll(state,interaction)
-            else: await ia_update(interaction,{"flags":COMPONENTS_V2_FLAG,"components":build_poll_comps(state)})
-        elif act=="close":
-            if POLL_ROLE_ID not in {r.id for r in getattr(interaction.user,"roles",[])}: await ia_respond(interaction,{"content":"No permission.","flags":64}); return
-            await close_poll(state,interaction)
-        return
-
-    # Activity
-    if parts[0]=="activity" and len(parts)>1:
-        act=parts[1]; EV2=64|COMPONENTS_V2_FLAG
-        if act=="users":
-            state=next((s for s in active_checks.values() if s.check_id==current_check_id),None) if current_check_id else None
-            rows=[{"type":10,"content":f"**{n}**"} for n in state.checkers.values()] if state and state.checkers else [{"type":10,"content":"*No one checked in yet.*"}]
-            await ia_respond(interaction,{"flags":EV2,"components":[{"type":17,"components":[{"type":10,"content":"### Activity Check ─ Users"},{"type":14},*rows]}]}); return
-        if act=="streak":
-            data=load_streaks()
-            lb=sorted([(int(uid),e.get("streak",0)) for uid,e in data.items() if int(uid) not in EXCLUDED_IDS and e.get("streak",0)>0],key=lambda x:x[1],reverse=True)[:5]
-            guild=client.get_guild(interaction.guild_id) if interaction.guild_id else None
-            rows=[]
-            for uid,cnt in lb:
-                m=guild.get_member(uid) if guild else None
-                rows.append({"type":10,"content":f"─ **{m.display_name if m else uid}** ─ {cnt} streak{'s' if cnt!=1 else ''}"})
-            if not rows: rows=[{"type":10,"content":"*No streak data yet.*"}]
-            await ia_respond(interaction,{"flags":EV2,"components":[{"type":17,"components":[{"type":10,"content":"### Streak Top 5"},{"type":14},*rows]}]}); return
-
-@client.event
-async def on_raw_reaction_add(payload: discord.RawReactionActionEvent):
-    if payload.user_id==client.user.id or str(payload.emoji)!="✅" or payload.user_id in EXCLUDED_IDS: return
-    mid=str(payload.message_id); state=active_checks.get(mid)
-    if not state: return
-    state.checkers[payload.user_id]=payload.member.display_name if payload.member else str(payload.user_id)
-    async with streak_lock:
-        data=load_streaks(); uid_str=str(payload.user_id); entry=data.setdefault(uid_str,{"streak":0})
-        if entry.get("last_check_id")!=state.check_id: entry["streak"]=entry.get("streak",0)+1; entry["last_check_id"]=state.check_id
-        new_streak=entry["streak"]; save_streaks(data)
-    save_activity()
-    if payload.member: asyncio.create_task(assign_streak_role(payload.member,new_streak))
-
-@client.event
-async def on_raw_reaction_remove(payload: discord.RawReactionActionEvent):
-    if payload.user_id==client.user.id or str(payload.emoji)!="✅" or payload.user_id in EXCLUDED_IDS: return
-    mid=str(payload.message_id); state=active_checks.get(mid)
-    if not state: return
-    state.checkers.pop(payload.user_id,None); save_activity()
-    async with streak_lock:
-        data=load_streaks(); uid_str=str(payload.user_id); entry=data.get(uid_str)
-        if entry and entry.get("last_check_id")==state.check_id:
-            entry["streak"]=max(0,entry.get("streak",1)-1); entry.pop("last_check_id",None); new_streak=entry["streak"]; save_streaks(data)
-        else: new_streak=entry.get("streak",0) if entry else 0
-    guild=client.get_guild(payload.guild_id)
-    if guild:
-        member=guild.get_member(payload.user_id)
-        if member: asyncio.create_task(assign_streak_role(member,new_streak))
-
-async def handle_activity(message):
-    global current_check_id
-    if message.author.id!=BOT_OWNER_ID or "@everyone" not in message.content: return
-    if not re.match(r"\?activity\s+check",message.content,re.IGNORECASE): return
-    cid=str(uuid.uuid4())[:8]
-    async with streak_lock:
-        data=load_streaks(); prev=current_check_id
-        if prev:
-            for uid_str,entry in data.items():
-                if int(uid_str) in EXCLUDED_IDS: continue
-                if entry.get("last_check_id")!=prev and entry.get("streak",0)>0: entry["streak"]=0; entry.pop("last_check_id",None)
-        current_check_id=cid; save_streaks(data)
-    state=AState(cid,message.guild.id,message.channel.id); state.original_message_id=str(message.id)
-    active_checks[str(message.id)]=state; save_activity()
-    await api_post(message.channel.id,{"flags":COMPONENTS_V2_FLAG,"components":build_activity_container(cid)})
-
-async def handle_poll(message):
-    if message.channel.id!=POLL_CHANNEL_ID:
-        try: await message.delete()
-        except: pass
-        await message.channel.send("Polls only in the polls channel.",delete_after=5); return
-    if POLL_ROLE_ID not in {r.id for r in message.author.roles}: await message.channel.send("No permission.",delete_after=5); return
-    raw=message.content[len(">poll"):].strip()
-    vm=re.search(r"\bvote:\s*(\d+)",raw,re.IGNORECASE); tm=re.search(r"\btime:\s*(\d+)\s*(second|minute|hour|day|week)s?",raw,re.IGNORECASE)
-    if vm and tm: await message.channel.send("Use either `vote:` or `time:`.",delete_after=5); return
-    if not vm and not tm: await message.channel.send("Specify `vote: N` or `time: N unit`.",delete_after=5); return
-    vg=None; ts=None
-    if vm: vg=int(vm.group(1)); raw=(raw[:vm.start()]+raw[vm.end():]).strip()
-    if tm: ts=float(int(tm.group(1))*_POLL_UNITS[tm.group(2).lower()]); raw=(raw[:tm.start()]+raw[tm.end():]).strip()
-    parts=[p.strip() for p in raw.split("|")]
-    if len(parts)<3: await message.channel.send("Need question + 2 options separated by `|`.",delete_after=5); return
-    if len(parts)>5: await message.channel.send("Max 4 options.",delete_after=5); return
-    try: await message.delete()
-    except: pass
-    pid=str(uuid.uuid4())[:8]; ca=datetime.now(timezone.utc).timestamp()+ts if ts else None
-    state=PollState(pid,parts[0],parts[1:],vg,ca,message.channel.id,random.choice(_POLL_COLORS))
-    data=await api_post(message.channel.id,{"flags":COMPONENTS_V2_FLAG,"components":build_poll_comps(state)})
-    state.message_id=data.get("id"); active_polls[pid]=state
-    if ts: asyncio.create_task(auto_close_poll(pid,ts))
-
-if __name__ == "__main__":
-    keep_alive()
-    client.run(DISCORD_BOT_TOKEN)
+# ───────────────────────────────────
