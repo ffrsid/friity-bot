@@ -13,10 +13,15 @@ from datetime import datetime, timezone
 from collections import defaultdict
 from threading import Thread
 from flask import Flask
+from dotenv import load_dotenv
 
 # ─────────────────────────────────────────────
 #  C O N F I G
 # ─────────────────────────────────────────────
+
+# Loads variables from a local .env file (if present) without overriding
+# real environment variables that may already be set by the host (e.g. Render).
+load_dotenv()
 
 DISCORD_BOT_TOKEN = os.environ["DISCORD_BOT_TOKEN"]
 GROQ_API_KEY      = os.environ["GROQ_API_KEY"]
@@ -1758,9 +1763,4 @@ class LinkModal(discord.ui.Modal,title="Link Roblox Account"):
 class LinkView(discord.ui.View):
     def __init__(self): super().__init__(timeout=None)
     @discord.ui.button(label="Link Roblox Account",style=discord.ButtonStyle.danger,custom_id="link_roblox")
-    async def link(self,interaction:discord.Interaction,button:discord.ui.Button):
-        await interaction.response.send_modal(LinkModal())
-
-# ─────────────────────────────────────────────
-#  S L A S H   C O M M A N D S
-# ───────────────────────────────────
+    async def link(self,interaction:discord.Interaction,butt
